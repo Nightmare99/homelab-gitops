@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: mooney
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: git@github.com:Nightmare99/mooney.git
+    targetRevision: main
+    path: charts/mooney
+    helm:
+      valueFiles: [values-homelab.yaml]
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: mooney
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions: [CreateNamespace=true]
