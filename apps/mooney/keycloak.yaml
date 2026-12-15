@@ -1,0 +1,22 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: mooney-keycloak
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: git@github.com:Nightmare99/mooney.git
+    targetRevision: main
+    path: charts/keycloak
+    helm:
+      releaseName: mooney
+      valueFiles: [values-homelab.yaml]
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: mooney
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
+    syncOptions: [CreateNamespace=true]

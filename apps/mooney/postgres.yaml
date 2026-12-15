@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: mooney-postgres
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: git@github.com:Nightmare99/mooney.git
+    targetRevision: main
+    path: charts/postgres
+    helm:
+      releaseName: mooney
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: mooney
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
+    syncOptions: [CreateNamespace=true]
